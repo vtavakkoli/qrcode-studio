@@ -240,3 +240,9 @@ input[type="color"] { padding: 4px; }
   .preview-box { border: 0; box-shadow: none; padding: 0; min-height: 0; }
   .preview-box svg { width: 100%; max-height: 240mm; }
 }
+
+.batch { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; }
+.batch summary { color: var(--accent-dark); cursor: pointer; font-weight: 700; }
+.batch label, .batch output { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 10px; }
+.batch textarea { margin: 10px 0; width: 100%; min-height: 104px; resize: vertical; }
+.batch button { background: var(--accent-dark); color: white; }

@@ -40,6 +40,13 @@
             <button type="button" class="smallbtn" id="clearForm">Clear current form</button>
           </div>
         </div>
+        <details class="batch">
+          <summary>Batch export · SVG files in a ZIP</summary>
+          <label for="batchText">Enter one raw value per line, up to 100. Choose the Barcode tab for Code 128. All other tabs create QR codes using your current design.</label>
+          <textarea id="batchText" maxlength="300000" spellcheck="false" placeholder="https://example.com/one&#10;https://example.com/two"></textarea>
+          <button type="button" class="smallbtn" id="batchExport">Download batch</button>
+          <output id="batchStatus" aria-live="polite"></output>
+        </details>
       </section>
 
       <section class="section" aria-labelledby="design-title">

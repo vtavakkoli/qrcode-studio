@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "QR Code Studio",
+  "description": "Create QR codes and Code 128 barcodes offline, individually or in batches.",
+  "version": "2.1.0",
+  "action": { "default_title": "Open QR Code Studio" },
+  "background": { "service_worker": "open.js" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"
+  }
+}

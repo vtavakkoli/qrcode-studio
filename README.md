@@ -220,3 +220,9 @@ The app targets current versions of Chrome/Chromium, Edge, Firefox, and Safari. 
 ## License and attribution
 
 This repository is licensed under the MIT License. The QR encoding structure/constants are adapted from Project Nayuki's QR Code generator; the upstream MIT attribution is preserved in [NOTICE.md](NOTICE.md). The Code 128 implementation in this repository is dependency-free and implemented directly from the Code 128 symbol rules/pattern table.
+
+## Batch generation and browser extension
+
+Open **Batch export** and paste up to 100 nonblank lines. Each line is encoded literally, including spaces. The Barcode tab creates barcodes. Other tabs create QR codes. The current design applies to all rows. Output is a single local ZIP of numbered SVGs, capped at 48 MiB. Invalid values stop the export and show the source line.
+
+For Chrome or Edge, download and extract the qr-code-studio-extension artifact from GitHub Actions or run npm run build. In the browser's Extensions page enable developer mode and load the extracted folder or dist/extension as an unpacked extension. Click its toolbar icon to open the full editor. It has no host permissions and does not read the current page.

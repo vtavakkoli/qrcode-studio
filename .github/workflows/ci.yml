@@ -32,5 +32,18 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+      - name: Verify the extension and ZIP contents in Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python test/extension.py
+
+      - name: Upload unpacked Chromium extension
+        uses: actions/upload-artifact@v6
+        with:
+          name: qr-code-studio-extension
+          path: dist/extension/
+          if-no-files-found: error
+
       - name: Verify generated artifact is committed
         run: git diff --exit-code -- index.html
