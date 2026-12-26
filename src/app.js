@@ -345,18 +345,18 @@ function inFinder(x, y, size) {
   return (x < 7 && y < 7) || (x >= size - 7 && y < 7) || (x < 7 && y >= size - 7);
 }
 
-function makeSvg(qr) {
-  const quiet = Number(state.quiet);
-  const foreground = state.fg;
-  const background = state.bg;
+function makeSvg(qr, design = state) {
+  const quiet = Number(design.quiet);
+  const foreground = design.fg;
+  const background = design.bg;
   const size = qr.size;
-  const hasLabel = state.frame === 'label';
-  const hasBorder = state.frame !== 'none';
+  const hasLabel = design.frame === 'label';
+  const hasBorder = design.frame !== 'none';
   const framePadding = hasBorder ? 2 : 0;
   const total = size + 2 * quiet + framePadding * 2;
   const extra = hasLabel ? 7 : 0;
   const viewHeight = total + extra;
-  const accessibleLabel = `${TYPES.find((item) => item.id === state.type)?.label || 'QR'} QR code`;
+  const accessibleLabel = `${TYPES.find((item) => item.id === design.type)?.label || 'QR'} QR code`;
 
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${viewHeight}" width="1024" height="${Math.round(1024 * viewHeight / total)}" role="img" aria-label="${xmlEsc(accessibleLabel)}">`;
   svg += `<rect width="${total}" height="${viewHeight}" fill="${background}"/>`;
@@ -374,9 +374,9 @@ function makeSvg(qr) {
       const Y = oy + y;
       if (qr.isFunction[y][x]) {
         functionModules += `<rect x="${X}" y="${Y}" width="1" height="1"/>`;
-      } else if (state.shape === 'square') {
+      } else if (design.shape === 'square') {
         dataModules += `<rect x="${X}" y="${Y}" width="1" height="1"/>`;
-      } else if (state.shape === 'rounded') {
+      } else if (design.shape === 'rounded') {
         dataModules += `<rect x="${X + 0.055}" y="${Y + 0.055}" width="0.89" height="0.89" rx="0.22"/>`;
       } else {
         dataModules += `<circle cx="${X + 0.5}" cy="${Y + 0.5}" r="0.445"/>`;
@@ -385,21 +385,21 @@ function makeSvg(qr) {
   }
   svg += `<g fill="${foreground}">${functionModules}${dataModules}</g>`;
 
-  const eyeRadius = state.shape === 'square' ? 0 : 0.55;
-  const eyeCoreRadius = state.shape === 'dots' ? 1.4 : (state.shape === 'rounded' ? 0.3 : 0);
+  const eyeRadius = design.shape === 'square' ? 0 : 0.55;
+  const eyeCoreRadius = design.shape === 'dots' ? 1.4 : (design.shape === 'rounded' ? 0.3 : 0);
   const eye = (x, y) => `<g><rect x="${ox + x}" y="${oy + y}" width="7" height="7" rx="${eyeRadius}" fill="${foreground}"/><rect x="${ox + x + 1}" y="${oy + y + 1}" width="5" height="5" rx="${eyeRadius ? 0.35 : 0}" fill="${background}"/><rect x="${ox + x + 2}" y="${oy + y + 2}" width="3" height="3" rx="${eyeCoreRadius}" fill="${foreground}"/></g>`;
   svg += eye(0, 0) + eye(size - 7, 0) + eye(0, size - 7);
 
-  if (state.logo) {
-    const logoSize = size * (state.logoSize / 100);
+  if (design.logo) {
+    const logoSize = size * (design.logoSize / 100);
     const cx = ox + size / 2;
     const cy = oy + size / 2;
     svg += `<rect x="${cx - logoSize / 2 - 0.7}" y="${cy - logoSize / 2 - 0.7}" width="${logoSize + 1.4}" height="${logoSize + 1.4}" rx="1.15" fill="${background}"/>`;
-    svg += `<image href="${xmlEsc(state.logo)}" x="${cx - logoSize / 2}" y="${cy - logoSize / 2}" width="${logoSize}" height="${logoSize}" preserveAspectRatio="xMidYMid meet"/>`;
+    svg += `<image href="${xmlEsc(design.logo)}" x="${cx - logoSize / 2}" y="${cy - logoSize / 2}" width="${logoSize}" height="${logoSize}" preserveAspectRatio="xMidYMid meet"/>`;
   }
 
   if (hasLabel) {
-    const label = (state.frameText || 'SCAN ME').trim().slice(0, 32);
+    const label = (design.frameText || 'SCAN ME').trim().slice(0, 32);
     svg += `<text x="${total / 2}" y="${viewHeight - 2.1}" text-anchor="middle" fill="${foreground}" font-family="Arial,sans-serif" font-size="3.1" font-weight="700">${xmlEsc(label)}</text>`;
   }
   return `${svg}</svg>`;

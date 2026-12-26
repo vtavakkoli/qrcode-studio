@@ -11,7 +11,7 @@ const files = [
   'src/qr-core.js',
   'src/barcode-core.js',
   'src/app.js',
-  'src/enhancements.js',
+  'src/enhancements.js', 'src/batch.js',
   'index.html',
 ];
 const contents = Object.fromEntries(await Promise.all(files.map(async (file) => [file, await readFile(join(root, file), 'utf8')])));
@@ -24,7 +24,7 @@ for (const [file, text] of Object.entries(contents)) {
   if (/ +$/m.test(text)) fail(`${file}: trailing whitespace found`);
 }
 
-for (const file of ['src/app.js', 'src/enhancements.js', 'src/barcode-core.js']) {
+for (const file of ['src/app.js', 'src/enhancements.js', 'src/batch.js', 'src/barcode-core.js']) {
   for (const forbidden of ['fetch(', 'XMLHttpRequest', 'WebSocket(', 'EventSource(', 'sendBeacon(']) {
     if (contents[file].includes(forbidden)) fail(`${file}: network primitive found: ${forbidden}`);
   }
